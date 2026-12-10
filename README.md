@@ -1,3 +1,19 @@
+# Adamchuk’s 37³ divisibility conjecture for generalized harmonic numerators (OEIS A116184)
+
+## Original statement
+
+Prove that for every integer $k\ge 0$, the numerator of $H(36,3+36k)$ in lowest terms is divisible by $37^3$.
+
+## Source or original work
+
+Alexander Adamchuk, The On-Line Encyclopedia of Integer Sequences, A116184, COMMENTS (%C). The AUTHOR field (%A) dates the entry to April 8, 2007.
+
+## Definitions and assumptions
+
+For each positive integer $n$, let $H(36,n)=\sum_{j=1}^{36}1/j^n\in\mathbb{Q}$. The numerator is taken after writing the sum as a reduced fraction with positive denominator.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
