@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-094534-BC93-AdamchukA116184HarmonicNumeratorCubeProgression",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every integer $k\\ge 0$, the numerator of $H(36,3+36k)$ in lowest terms is divisible by $37^3$.",
+          "title": "Adamchuk’s 37³ divisibility conjecture for generalized harmonic numerators (OEIS A116184)",
+          "value": "The conjecture identifies an entire infinite arithmetic progression of exponents whose reduced harmonic numerators are divisible by $37^3$."
+        },
+        "zh": {
+          "statement": "证明对每个整数 $k\\ge 0$，$H(36,3+36k)$ 的既约分子都能被 $37^3$ 整除。",
+          "title": "Adamchuk 的广义调和数分子 37³ 整除猜想（OEIS A116184）",
+          "value": "该猜想给出一整条无穷等差数列，这些指数对应的广义调和数既约分子都能被 $37^3$ 整除。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alexander Adamchuk"
+        ],
+        "locator": "COMMENTS (%C), sentence “Conjecture: All terms of the arithmetic progression 3+36k belong to a(n).” The entry name (%N) defines the rational sum and the divisibility condition. The AUTHOR field (%A) credits Alexander Adamchuk on April 8, 2007.",
+        "path": "README.md",
+        "prior_credit": "Alexander Adamchuk is credited with OEIS A116184. The TrureTuring contributors’ cited Lean declaration proves the progression for every nonnegative integer parameter.",
+        "revision": "bfc8cbab5f17f2ef6bbacef7cce96884df28341a",
+        "sha256": "8d7ba1286eb86ae57c57d87287834c1a53b5203d8670b8353628e836bbb4c72e"
+      },
+      "state": "preparing",
+      "target_digest": "bf87cb02705f6a9d6770d3fdc3e2ebae2d3d5f24a8d44a853997ad54c718d08b"
+    }
+  }
 }
