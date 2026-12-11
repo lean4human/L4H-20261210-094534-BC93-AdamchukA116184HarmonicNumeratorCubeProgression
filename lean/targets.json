@@ -24,6 +24,30 @@
           "value": "该猜想给出一整条无穷等差数列，其中每个指数对应的广义调和数的既约分子都能被三十七的立方整除。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero parameter gives exponent three, the first listed member. Both summation endpoints are included, and every progression exponent is at least three.",
+        "correspondence": {
+          "conclusion": "For each of those exponents, the cube of thirty-seven divides the reduced numerator of the corresponding generalized harmonic sum.",
+          "correspondence": "The natural-number binder supplies the progression parameter, Finset.Icc supplies both inclusive bounds, and Rat.num supplies the reduced numerator for integer divisibility.",
+          "definitions": "The entry name defines membership by divisibility of the reduced numerator of the rational sum of reciprocal powers, with index from one through thirty-six.",
+          "hypotheses": "The progression parameter ranges over the nonnegative integers. Every resulting exponent and every denominator base is positive.",
+          "reviewer": "site-review-0HRaYo7TUt4VXn93RJy8e7LLYtWoqnSvymMG5-Z0VRk",
+          "scope": "The target covers the whole progression at the fixed summation bound thirty-six. The prime residue observation and fourth-power examples are separate comments.",
+          "source_statement": "The Comments of OEIS A116184 assert membership for every exponent in the progression starting at three with common difference thirty-six."
+        },
+        "dependencies": "The target imports Mathlib for finite sums, rational arithmetic, reduced numerators, and integer divisibility. The fixed upstream theorem supplies the proof.",
+        "domains": "The parameter and summation index are natural numbers, the sum is rational, and divisibility is a relation on integers.",
+        "evidence": {
+          "audit_sha256": "23aa3061689e955c45bc0d9aa97c027687c92d2bca39c679526a0633e67353d2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "22e122e319f28dd19b0183d0101ade629cb61083aa70b1485bdbfc28fcb83a3e"
+        },
+        "nonvacuity": "The parameter domain contains zero and every later natural number. The interval has thirty-six terms with nonzero denominators.",
+        "preparer": "site-publication-38fb84bb3d8e7491905b083f071aba05d02f0082",
+        "reviewer": "site-review-0HRaYo7TUt4VXn93RJy8e7LLYtWoqnSvymMG5-Z0VRk",
+        "source_sha256": "64b02d28b9fbc365ed5173c7c892f1eb330ba2dd5f8b03b5e9a50e98f259062f",
+        "target_digest": "bf87cb02705f6a9d6770d3fdc3e2ebae2d3d5f24a8d44a853997ad54c718d08b"
+      },
       "source": {
         "authors": [
           "Alexander Adamchuk"
@@ -34,7 +58,7 @@
         "revision": "38fb84bb3d8e7491905b083f071aba05d02f0082",
         "sha256": "64b02d28b9fbc365ed5173c7c892f1eb330ba2dd5f8b03b5e9a50e98f259062f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bf87cb02705f6a9d6770d3fdc3e2ebae2d3d5f24a8d44a853997ad54c718d08b"
     }
   }
