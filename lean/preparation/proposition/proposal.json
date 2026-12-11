@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Conjecture: All terms of the arithmetic progression 3+36k belong to a(n).",
+      "id": "progression",
+      "lean_fragment": "∀ k : ℕ, (37 ^ 3 : ℤ) ∣\n    (∑ j ∈ Finset.Icc 1 (36 : ℕ), (1 : ℚ) / (j : ℚ) ^ (3 + 36 * k)).num",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, let $H(36,n)=\\sum_{j=1}^{36}1/j^n\\in\\mathbb{Q}$.",
+      "id": "harmonic-sum",
+      "lean_fragment": "∑ j ∈ Finset.Icc 1 (36 : ℕ), (1 : ℚ) / (j : ℚ) ^ (3 + 36 * k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $k\\ge 0$, the numerator of $H(36,3+36k)$ in lowest terms is divisible by $37^3$.",
+      "id": "numerator-divisibility",
+      "lean_fragment": "(37 ^ 3 : ℤ) ∣\n    (∑ j ∈ Finset.Icc 1 (36 : ℕ), (1 : ℚ) / (j : ℚ) ^ (3 + 36 * k)).num",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-38fb84bb3d8e7491905b083f071aba05d02f0082",
+  "reading": {
+    "en": {
+      "contribution": "The formal target expresses sequence membership using exact rational sums and integer divisibility, for the starting exponent and every later exponent in the progression.",
+      "credit": "Alexander Adamchuk posed the progression conjecture in his entry in The On-Line Encyclopedia of Integer Sequences in 2007. Trureturing contributors supplied the cited Lean proof of the full progression.",
+      "motivation": "The conjecture singles out an infinite arithmetic progression of exponents whose generalized harmonic sums have reduced numerators divisible by the cube of thirty-seven. The progression starts at three and has common difference thirty-six.",
+      "statement": "Prove that for every integer $k\\ge 0$, the numerator of $H(36,3+36k)$ in lowest terms is divisible by $37^3$.",
+      "title": "Adamchuk’s conjecture on divisibility of generalized harmonic numerators by the cube of thirty-seven (OEIS A116184)"
+    },
+    "zh": {
+      "contribution": "冻结目标把数列成员条件写成精确有理数和的既约分子的整数整除关系，覆盖起始指数和其后每个指数。",
+      "credit": "亚历山大·阿达姆丘克在二零零七年的整数数列在线百科全书条目中提出这条等差数列猜想。Trureturing 贡献者提供了涵盖全数列的 Lean 证明。",
+      "motivation": "猜想给出一整条无穷等差数列，其中每个指数对应的广义调和数的既约分子都能被三十七的立方整除。数列从三开始，公差为三十六。",
+      "statement": "证明对每个整数 $k\\ge 0$，$H(36,3+36k)$ 的既约分子都能被 $37^3$ 整除。",
+      "title": "Adamchuk 关于三十七的立方整除广义调和数分子的猜想（OEIS A116184）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-094534-BC93-AdamchukA116184HarmonicNumeratorCubeProgression",
+  "review_scope": {
+    "boundary_cases": "The zero parameter gives exponent three, the first listed member. Both summation endpoints are included, and every progression exponent is at least three.",
+    "correspondence": {
+      "conclusion": "For each of those exponents, the cube of thirty-seven divides the reduced numerator of the corresponding generalized harmonic sum.",
+      "correspondence": "The natural-number binder supplies the progression parameter, Finset.Icc supplies both inclusive bounds, and Rat.num supplies the reduced numerator for integer divisibility.",
+      "definitions": "The entry name defines membership by divisibility of the reduced numerator of the rational sum of reciprocal powers, with index from one through thirty-six.",
+      "hypotheses": "The progression parameter ranges over the nonnegative integers. Every resulting exponent and every denominator base is positive.",
+      "reviewer": "site-review-0HRaYo7TUt4VXn93RJy8e7LLYtWoqnSvymMG5-Z0VRk",
+      "scope": "The target covers the whole progression at the fixed summation bound thirty-six. The prime residue observation and fourth-power examples are separate comments.",
+      "source_statement": "The Comments of OEIS A116184 assert membership for every exponent in the progression starting at three with common difference thirty-six."
+    },
+    "dependencies": "The target imports Mathlib for finite sums, rational arithmetic, reduced numerators, and integer divisibility. The fixed upstream theorem supplies the proof.",
+    "domains": "The parameter and summation index are natural numbers, the sum is rational, and divisibility is a relation on integers.",
+    "nonvacuity": "The parameter domain contains zero and every later natural number. The interval has thirty-six terms with nonzero denominators.",
+    "preparer": "site-publication-38fb84bb3d8e7491905b083f071aba05d02f0082",
+    "reviewer": "site-review-0HRaYo7TUt4VXn93RJy8e7LLYtWoqnSvymMG5-Z0VRk",
+    "source_sha256": "64b02d28b9fbc365ed5173c7c892f1eb330ba2dd5f8b03b5e9a50e98f259062f",
+    "target_digest": "bf87cb02705f6a9d6770d3fdc3e2ebae2d3d5f24a8d44a853997ad54c718d08b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexander Adamchuk"
+    ],
+    "locator": "COMMENTS (%C), sentence “Conjecture: All terms of the arithmetic progression 3+36k belong to a(n).” The entry name (%N) defines the rational sum and the divisibility condition. The AUTHOR field (%A) credits Alexander Adamchuk on April 8, 2007.",
+    "path": "README.md",
+    "prior_credit": "Alexander Adamchuk is credited with OEIS A116184. The TrureTuring contributors’ cited Lean declaration proves the progression for every nonnegative integer parameter.",
+    "revision": "38fb84bb3d8e7491905b083f071aba05d02f0082",
+    "sha256": "64b02d28b9fbc365ed5173c7c892f1eb330ba2dd5f8b03b5e9a50e98f259062f"
+  },
+  "source_digest": "64b02d28b9fbc365ed5173c7c892f1eb330ba2dd5f8b03b5e9a50e98f259062f",
+  "sources": {
+    "README.md": {
+      "sha256": "64b02d28b9fbc365ed5173c7c892f1eb330ba2dd5f8b03b5e9a50e98f259062f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, (37 ^ 3 : ℤ) ∣\n    (∑ j ∈ Finset.Icc 1 (36 : ℕ), (1 : ℚ) / (j : ℚ) ^ (3 + 36 * k)).num\n",
+    "state": "preparing",
+    "target_digest": "bf87cb02705f6a9d6770d3fdc3e2ebae2d3d5f24a8d44a853997ad54c718d08b"
+  },
+  "target_id": "proposition"
+}

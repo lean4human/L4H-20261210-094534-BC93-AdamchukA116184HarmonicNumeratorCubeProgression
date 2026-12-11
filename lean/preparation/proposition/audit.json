@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero supplies the first exponent three. Parameters one and two give thirty-nine and seventy-five.",
+      "clause": "progression",
+      "conclusion": "Membership follows for each exponent produced by the progression, through the cubic divisibility condition from the entry name.",
+      "definitions": "The exponent is three plus thirty-six times the parameter, while the harmonic summation bound is fixed at thirty-six.",
+      "dependencies": "Natural-number arithmetic determines the exponent, and the entry name provides the membership condition tested for that exponent.",
+      "hypotheses": "The natural-number binder gives exactly the nonnegative integer domain of the progression parameter.",
+      "nonvacuity": "Every natural parameter produces a positive exponent, and the universal statement includes the concrete starting case.",
+      "quantifiers": "The words all terms are expressed by a universal quantifier over the natural-number parameter indexing the progression.",
+      "scope_and_credit": "Alexander Adamchuk is credited in the OEIS Author field. Trureturing’s later theorem proves the entire progression in this direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index one contributes one, and the final index contributes the reciprocal of thirty-six raised to the same exponent.",
+      "clause": "harmonic-sum",
+      "conclusion": "The rational value supplied to the numerator is precisely the generalized harmonic number with upper limit thirty-six at the specified exponent.",
+      "definitions": "Finset.Icc enumerates the indices from one to thirty-six inclusive, and the sum adds the reciprocals of rational powers of those indices.",
+      "dependencies": "Mathlib supplies the inclusive interval, finite sum, rational division, and natural powers of rationals.",
+      "hypotheses": "Each summation index is positive, and the applied exponent is a natural number at least three.",
+      "nonvacuity": "The index interval is nonempty, contains thirty-six terms, and supplies a positive base for each denominator.",
+      "quantifiers": "The manuscript defines the sum for positive integer exponents. The target instantiates it at every exponent in the progression.",
+      "scope_and_credit": "The entry name records Adamchuk’s generalized harmonic sum, and the upstream Lean definition H uses the same summation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The starting exponent three is subject to the same divisibility by the cube as every later exponent.",
+      "clause": "numerator-divisibility",
+      "conclusion": "The cube of thirty-seven is the divisor and the reduced numerator is the dividend in integer divisibility.",
+      "definitions": "Rat.num returns the integer numerator of the reduced rational with positive denominator. The divisor is the cube of thirty-seven as an integer.",
+      "dependencies": "Mathlib supplies the canonical numerator of a rational number and the integer divisibility relation.",
+      "hypotheses": "The sum supplies a rational argument to Rat.num, with every summand defined by the positive index bounds.",
+      "nonvacuity": "The divisor is positive and nonzero, and the rational sum at every allowed exponent has a well-defined reduced numerator.",
+      "quantifiers": "For each natural progression parameter the conclusion applies to the corresponding rational sum and its reduced numerator.",
+      "scope_and_credit": "The criterion comes from Adamchuk’s entry name. The cited prior solution gives this same divisibility throughout the progression.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "22e122e319f28dd19b0183d0101ade629cb61083aa70b1485bdbfc28fcb83a3e",
+  "repository": "lean4human/L4H-20261210-094534-BC93-AdamchukA116184HarmonicNumeratorCubeProgression",
+  "reviewer_operation": "site-review-0HRaYo7TUt4VXn93RJy8e7LLYtWoqnSvymMG5-Z0VRk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The entry name of OEIS A116184 specifies the rational sum and the cubic divisibility that defines membership. Its Comments assert that every term of the arithmetic progression starting at three with common difference thirty-six is a member. The frozen statement writes out that implication, and the definitions and Lean proposition retain the full parameter domain and membership condition. The Author field credits Alexander Adamchuk. The separate comments about prime residues and examples of fourth-power divisibility ask about different properties.",
+  "source_digest": "64b02d28b9fbc365ed5173c7c892f1eb330ba2dd5f8b03b5e9a50e98f259062f",
+  "target_id": "proposition"
+}
